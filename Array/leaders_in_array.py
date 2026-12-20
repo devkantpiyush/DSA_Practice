@@ -12,6 +12,20 @@ def leader(num):
         if flag==True:
             arr.append(num[i])
     arr.append(num[-1])
-    return num               
+    return num        
+#OPTIMAL APPROACH
+
+def leader(num):
+    arr = []
+    max_right = num[-1]
+
+    arr.append(max_right)
+
+    for i in range(len(num)-2, -1, -1):
+        if num[i] > max_right:
+            arr.append(num[i])
+            max_right = num[i]
+
+    return arr[::-1]   
 
     
